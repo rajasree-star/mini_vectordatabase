@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "text": "Machine learning is interesting",
+        "vector": [
+            0.2,
+            0.8,
+            0.5
+        ],
+        "metadata": {
+            "category": "AI"
+        }
+    }
+]
