@@ -1,11 +1,13 @@
 
 from database.similarity import cosine_similarity
 from database.storage import save_data, load_data
+from embeddings.embedder import Embedder
 
 
 class MiniVectorDB:
 
     def __init__(self):
+        self.embedder = Embedder()
         self.store = {}
 
     # Insert a document and its vector
@@ -82,3 +84,17 @@ class MiniVectorDB:
             for item in data
       }
 
+    
+    def insert_text(self, id, text, metadata=None):
+
+        embedder = Embedder()
+
+        vector = embedder.generate_embedding(text)
+
+        self.insert(id, text, vector, metadata)
+
+    def search_text(self, query, top_k=3):
+
+        query_vector = self.embedder.generate_embedding(query)
+
+        return self.search(query_vector, top_k)

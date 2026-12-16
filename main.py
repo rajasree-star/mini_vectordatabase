@@ -1,14 +1,35 @@
+
 from database.vector_store import MiniVectorDB
 
 db = MiniVectorDB()
 
-#db.insert(
-#    1,
-#    "Machine learning is interesting",
-#    [0.2, 0.8, 0.5],
-#    {"category": "AI"}
-#)
+# Insert documents
+db.insert_text(
+    1,
+    "I love machine learning",
+    {"category": "AI"}
+)
 
-#db.save()
+db.insert_text(
+    2,
+    "Artificial intelligence is fascinating",
+    {"category": "AI"}
+)
 
-print("Data saved!")
+db.insert_text(
+    3,
+    "I enjoy playing cricket",
+    {"category": "Sports"}
+)
+
+# Save database
+db.save()
+
+# Search using natural language
+results = db.search_text(
+    "I am interested in artificial intelligence",
+    top_k=2
+)
+
+for result in results:
+    print(result)
